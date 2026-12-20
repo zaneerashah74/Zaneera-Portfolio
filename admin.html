@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin Dashboard | Zaneera Shah</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script defer src="admin.js"></script>
+</head>
+
+<body>
+    <main class="shell">
+        <header><a href="index.html">← View portfolio</a><span>PRIVATE ADMIN AREA</span></header>
+        <section class="login card" id="login-panel">
+            <p class="eyebrow">ZANEERA SHAH · PORTFOLIO</p>
+            <h1>Admin sign in</h1>
+            <p class="muted">Sign in with the admin account you create in Supabase.</p>
+            <form id="login-form"><label>Email<input id="login-email" type="email" autocomplete="username"
+                        required></label><label>Password<input id="login-password" type="password"
+                        autocomplete="current-password" required></label><button>Sign in</button>
+                <p class="error" id="login-error" role="alert"></p>
+            </form>
+        </section>
+        <section class="dashboard" id="dashboard" hidden>
+            <div class="dash-heading">
+                <div>
+                    <p class="eyebrow">YOUR INBOX</p>
+                    <h1>Messages</h1>
+                    <p class="muted">Contact form submissions sent from your portfolio.</p>
+                </div><button class="secondary" id="signout">Sign out</button>
+            </div>
+            <div class="stats">
+                <div class="card"><span>Total messages</span><strong id="total-count">0</strong></div>
+                <div class="card"><span>Unread</span><strong id="unread-count">0</strong></div>
+            </div>
+            <div class="toolbar"><input id="search" type="search" placeholder="Search name, email or subject"><select
+                    id="filter">
+                    <option value="all">All messages</option>
+                    <option value="unread">Unread</option>
+                    <option value="read">Read</option>
+                </select><button class="secondary" id="refresh">Refresh</button></div>
+            <div id="message-list" class="message-list">
+                <p class="muted">Loading messages…</p>
+            </div>
+            <p class="error" id="dash-error" role="alert"></p>
+        </section>
+        <footer>Keep your login credentials private. Never share your Supabase service-role key.</footer>
+    </main>
+</body>
+
+</html>

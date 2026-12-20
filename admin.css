@@ -1,0 +1,410 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background: #f7f5fb;
+    color: #28243a;
+    font-family: Arial, sans-serif;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    min-height: 42px;
+    touch-action: manipulation;
+}
+
+.shell {
+    width: 100%;
+    max-width: 980px;
+    margin: auto;
+    padding: 25px 22px 50px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 55px;
+    flex-wrap: wrap;
+}
+
+header a {
+    color: #7967c5;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+header span,
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #8d829f;
+    font-weight: 700;
+}
+
+.card {
+    background: white;
+    border: 1px solid #eeeaf4;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 12px 35px #34214b0a;
+    min-width: 0;
+}
+
+.login {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+.login h1,
+.dash-heading h1 {
+    font-size: clamp(24px, 4vw, 30px);
+    letter-spacing: -1px;
+    margin: 12px 0;
+}
+
+.muted {
+    color: #817b8d;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.login form {
+    display: grid;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.login label {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.login input,
+.toolbar input,
+.toolbar select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #e5dfed;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+}
+
+.login button,
+.toolbar button {
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 8px;
+    background: #7967c5;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.error {
+    color: #b13c5a;
+    font-size: 12px;
+    min-height: 16px;
+    overflow-wrap: anywhere;
+}
+
+.dash-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.dash-heading > div {
+    min-width: 0;
+}
+
+.secondary {
+    padding: 10px 14px;
+    border: 1px solid #e5dfed;
+    border-radius: 8px;
+    background: #fff;
+    color: #665a83;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+}
+
+.stats .card {
+    display: grid;
+    gap: 10px;
+}
+
+.stats span {
+    font-size: 12px;
+    color: #817b8d;
+}
+
+.stats strong {
+    font-size: 30px;
+}
+
+.toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(130px, auto) auto;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.toolbar input {
+    min-width: 0;
+}
+
+.toolbar select {
+    min-width: 130px;
+}
+
+.toolbar button {
+    background: #eeeaf6;
+    color: #5c5079;
+}
+
+.message-list {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+.message {
+    min-width: 0;
+    background: white;
+    border: 1px solid #eae5f1;
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.message.unread {
+    border-left: 4px solid #967bc9;
+}
+
+.message-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.message h3 {
+    font-size: 15px;
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.message .meta {
+    font-size: 11px;
+    color: #817b8d;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.message .body {
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 14px 0;
+}
+
+.message-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.message-actions button,
+.message-actions a {
+    border: 1px solid #e7e1ef;
+    background: #faf9fc;
+    border-radius: 7px;
+    padding: 9px 12px;
+    min-height: 38px;
+    font-size: 11px;
+    color: #655784;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.message-actions .danger {
+    color: #ae405b;
+}
+
+.badge {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #866bb9;
+}
+
+.empty {
+    background: #fff;
+    border: 1px dashed #dcd4e8;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    color: #817b8d;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: #9891a2;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 45px;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .shell {
+        padding: 22px 20px 40px;
+    }
+
+    header {
+        margin-bottom: 35px;
+    }
+
+    .toolbar {
+        grid-template-columns: minmax(0, 1fr) minmax(120px, auto);
+    }
+
+    .toolbar input {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+    .shell {
+        padding: 18px 15px 35px;
+    }
+
+    header {
+        align-items: flex-start;
+        margin-bottom: 30px;
+    }
+
+    header span {
+        font-size: 9px;
+        text-align: right;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .login {
+        max-width: 100%;
+    }
+
+    .login h1,
+    .dash-heading h1 {
+        font-size: 25px;
+    }
+
+    .dash-heading {
+        align-items: flex-start;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .stats .card {
+        padding: 15px;
+    }
+
+    .stats strong {
+        font-size: 25px;
+    }
+
+    .toolbar {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .toolbar input,
+    .toolbar select,
+    .toolbar button {
+        width: 100%;
+    }
+
+    .message {
+        padding: 14px;
+    }
+
+    .message-actions button,
+    .message-actions a {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    footer {
+        margin-top: 30px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+    .shell {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-heading {
+        flex-direction: column;
+    }
+
+    .dash-heading .secondary {
+        width: 100%;
+    }
+
+    header {
+        gap: 8px;
+    }
+
+    header span {
+        max-width: 130px;
+    }
+}
