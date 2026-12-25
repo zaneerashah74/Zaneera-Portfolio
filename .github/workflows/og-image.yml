@@ -10,29 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract EarnSmart photo and ensure og:image
+      - name: Ensure JPG og:image
         run: |
+          python3 -m pip install --quiet pillow
           python3 - <<'PY'
-          import base64, os, re
+          import os, re
+          from PIL import Image
+          if os.path.exists('assets/earnsmart.webp') and not os.path.exists('assets/earnsmart.jpg'):
+              Image.open('assets/earnsmart.webp').convert('RGB').save('assets/earnsmart.jpg', quality=90)
           html = open('index.html', encoding='utf-8').read()
-          if not os.path.exists('assets/earnsmart.webp'):
-              data = None
-              for tag in re.findall(r'<img[^>]+>', html, re.I):
-                  if 'earnsmart' in tag.lower():
-                      m = re.search(r'data:image/[^;]+;base64,([A-Za-z0-9+/=]+)', tag)
-                      if m:
-                          data = m.group(1); break
-              if data:
-                  os.makedirs('assets', exist_ok=True)
-                  open('assets/earnsmart.webp','wb').write(base64.b64decode(data))
-          og = '<meta property="og:image" content="https://zaneerashah74.github.io/Zaneera-Portfolio/assets/earnsmart.webp">'
-          if 'og:image' not in html:
-              html = html.replace('</title>', '</title>\n' + og, 1)
-              open('index.html','w',encoding='utf-8').write(html)
+          html = html.replace('assets/earnsmart.webp', 'assets/earnsmart.jpg')
+          open('index.html','w',encoding='utf-8').write(html)
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Add assets/earnsmart.webp og image" || exit 0
+          git commit -m "Add JPG og image for LinkedIn" || exit 0
           git pull --rebase origin main || true
           git push
