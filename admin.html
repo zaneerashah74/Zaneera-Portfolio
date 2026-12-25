@@ -40,7 +40,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
 .wide ol{margin:12px 0 4px 20px;display:grid;gap:8px}
 .notice{border-color:rgba(245,196,81,.45);background:rgba(245,196,81,.07)}
 .notice b{color:var(--gold)}
-.note{color:var(--muted);font-size:13.5px;line-height:1.65;margin-top:16px}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 7px}.status{display:none;margin-top:12px;font-size:14px;line-height:1.55}.status.ok{display:block;color:#6ee7b7}.status.bad{display:block;color:#fda4af}.note{color:var(--muted);font-size:13.5px;line-height:1.65;margin-top:16px}
 @media(max-width:600px){
   body{padding:20px 14px 44px}
   #gate{margin-top:4vh}
@@ -73,7 +73,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
     <header>
       <div>
         <div class="logo">Zaneera <span>Shah</span> · Admin</div>
-        <div class="sub">Portfolio and Nexora Digital quick links</div>
+        <div class="sub">Portfolio and Aurevyn Digital quick links</div>
       </div>
       <div class="actions">
         <a class="btn ghost" href="index.html">View Portfolio</a>
@@ -82,14 +82,14 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
     </header>
 
     <section class="card wide notice" aria-labelledby="messagesTitle">
-      <h2 id="messagesTitle">Where visitor messages go</h2>
-      <p><b>Real visitor messages from the Netlify portfolio contact form are in Netlify Forms.</b> This GitHub Pages copy is a static website, so GitHub cannot receive or store contact-form messages here.</p>
+      <h2 id="messagesTitle">Visitor messages come to you</h2>
+      <p><b>Contact-form messages are sent directly to your email: zaneerashah74@gmail.com.</b> Visitors can also contact you on WhatsApp.</p>
       <ol>
-        <li>Open <a href="https://app.netlify.com/projects/zaneera/forms" target="_blank" rel="noopener">Netlify Forms for the zaneera site</a>.</li>
-        <li>Sign in to Netlify with your own account if asked.</li>
-        <li>Open the <b>contact</b> form to read messages sent through the Netlify portfolio.</li>
+        <li>Check your Gmail inbox (and Spam/Promotions) for new portfolio messages.</li>
+        <li><b>First time only:</b> FormSubmit may send one activation email — open it and click the activation/confirm link once, then future messages will arrive normally.</li>
+        <li>WhatsApp: <a href="https://wa.me/923700132182" target="_blank" rel="noopener">+92 370 0132182</a></li>
       </ol>
-      <p class="note">No messages are shown on this page, so there are no sample or fake messages here.</p>
+      <p class="note">No fake/sample messages are shown here. Real messages arrive in your email and WhatsApp.</p>
     </section>
 
     <div class="grid">
@@ -99,18 +99,19 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
         <ul class="linklist">
           <li><a href="https://zaneerashah74.github.io/Zaneera-Portfolio/" target="_blank" rel="noopener">Portfolio — GitHub<small>zaneerashah74.github.io/Zaneera-Portfolio</small></a></li>
           <li><a href="https://zaneera.netlify.app/" target="_blank" rel="noopener">Portfolio — Netlify<small>zaneera.netlify.app</small></a></li>
-          <li><a href="https://app.netlify.com/projects/zaneera/forms" target="_blank" rel="noopener">Netlify Forms — visitor messages<small>Open the contact form submissions</small></a></li>
+          <li><a href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noopener">Gmail inbox — visitor messages<small>zaneerashah74@gmail.com</small></a></li>
+          <li><a href="https://wa.me/923700132182" target="_blank" rel="noopener">WhatsApp<small>+92 370 0132182</small></a></li>
         </ul>
       </section>
 
-      <section class="card" aria-labelledby="nexoraTitle">
-        <h2 id="nexoraTitle">Nexora Digital</h2>
+      <section class="card" aria-labelledby="aurevynTitle">
+        <h2 id="aurevynTitle">Aurevyn Digital</h2>
         <p>Your IT company website and industry demos.</p>
         <ul class="linklist">
-          <li><a href="https://zaneerashah74.github.io/Nexora-Digital/" target="_blank" rel="noopener">Nexora Digital website<small>zaneerashah74.github.io/Nexora-Digital</small></a></li>
-          <li><a href="https://zaneerashah74.github.io/Nexora-Digital/demos/luxury-salon/" target="_blank" rel="noopener">Luxury salon demo</a></li>
-          <li><a href="https://zaneerashah74.github.io/Nexora-Digital/demos/restaurant-cafe/" target="_blank" rel="noopener">Restaurant / café demo</a></li>
-          <li><a href="https://zaneerashah74.github.io/Nexora-Digital/demos/clinic/" target="_blank" rel="noopener">Clinic demo</a></li>
+          <li><a href="https://zaneerashah74.github.io/Aurevyn-Digital/" target="_blank" rel="noopener">Aurevyn Digital website<small>zaneerashah74.github.io/Aurevyn-Digital</small></a></li>
+          <li><a href="https://zaneerashah74.github.io/Aurevyn-Digital/demos/luxury-salon/" target="_blank" rel="noopener">Luxury salon demo</a></li>
+          <li><a href="https://zaneerashah74.github.io/Aurevyn-Digital/demos/restaurant-cafe/" target="_blank" rel="noopener">Restaurant / café demo</a></li>
+          <li><a href="https://zaneerashah74.github.io/Aurevyn-Digital/demos/clinic/" target="_blank" rel="noopener">Clinic demo</a></li>
         </ul>
       </section>
 
@@ -126,47 +127,92 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:16p
       </section>
     </div>
 
-    <p class="note">This password is a simple private gate for this static page. It is not a replacement for account security on Netlify, GitHub, Fiverr or LinkedIn — keep those account passwords private and never share sign-in codes.</p>
+<section class="card wide" aria-labelledby="changePwTitle">
+      <h2 id="changePwTitle">Change admin password</h2>
+      <p>Set a new password for this admin page on this browser/device. Next time, sign in with the new password. The default password works only until you change it here.</p>
+      <form id="changePwForm" style="margin-top:16px;max-width:520px">
+        <label for="currentPw">Current password</label>
+        <input type="password" id="currentPw" autocomplete="current-password" required>
+        <label for="newPw">New password (at least 6 characters)</label>
+        <input type="password" id="newPw" autocomplete="new-password" minlength="6" required>
+        <label for="confirmPw">Confirm new password</label>
+        <input type="password" id="confirmPw" autocomplete="new-password" minlength="6" required>
+        <button class="btn" type="submit">Update Password</button>
+        <p class="status" id="pwStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+        <p class="note">This password is a simple private gate for this static page. It is not a replacement for account security on GitHub, Fiverr or LinkedIn — keep those account passwords private and never share sign-in codes.</p>
   </main>
 </div>
 
 <script>
 (function(){
   "use strict";
-  var ADMIN_PASSWORD = "zaneera-admin";
+  var DEFAULT_PASSWORD = "zaneera-admin";
+  var HASH_KEY = "zaneera_admin_pw_hash";
   var gate = document.getElementById("gate");
   var dashboard = document.getElementById("dashboard");
   var passwordInput = document.getElementById("pw");
   var gateError = document.getElementById("gateErr");
 
-  function unlock(){
-    gate.style.display = "none";
-    dashboard.style.display = "block";
+  function simpleHash(text){
+    var h1=0xdeadbeef, h2=0x41c6ce57;
+    for(var i=0;i<text.length;i++){var ch=text.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return "s"+(h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0");
   }
-
-  try{
-    if(sessionStorage.getItem("zaneera_admin") === "1") unlock();
-  }catch(e){}
+  function hashPassword(text){
+    if(window.crypto && crypto.subtle && window.TextEncoder){
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode("zaneera-admin::"+text)).then(function(buf){
+        return "sha256:"+Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+      }).catch(function(){return simpleHash(text);});
+    }
+    return Promise.resolve(simpleHash(text));
+  }
+  function storedHash(){ try{return localStorage.getItem(HASH_KEY)||"";}catch(e){return "";} }
+  function checkPassword(candidate){
+    var saved=storedHash();
+    if(!saved) return Promise.resolve(candidate===DEFAULT_PASSWORD);
+    return hashPassword(candidate).then(function(h){return h===saved;});
+  }
+  function unlock(){ gate.style.display="none"; dashboard.style.display="block"; }
+  try{ if(sessionStorage.getItem("zaneera_admin")==="1") unlock(); }catch(e){}
 
   document.getElementById("gateForm").addEventListener("submit", function(event){
     event.preventDefault();
-    if(passwordInput.value === ADMIN_PASSWORD){
-      try{ sessionStorage.setItem("zaneera_admin", "1"); }catch(e){}
-      gateError.style.display = "none";
-      passwordInput.value = "";
-      unlock();
-    }else{
-      gateError.style.display = "block";
-      passwordInput.select();
-    }
+    checkPassword(passwordInput.value).then(function(ok){
+      if(ok){
+        try{sessionStorage.setItem("zaneera_admin","1");}catch(e){}
+        gateError.style.display="none"; passwordInput.value=""; unlock();
+      }else{ gateError.style.display="block"; passwordInput.select(); }
+    });
   });
 
   document.getElementById("logoutBtn").addEventListener("click", function(){
-    try{ sessionStorage.removeItem("zaneera_admin"); }catch(e){}
-    dashboard.style.display = "none";
-    gate.style.display = "block";
-    passwordInput.value = "";
-    passwordInput.focus();
+    try{sessionStorage.removeItem("zaneera_admin");}catch(e){}
+    dashboard.style.display="none"; gate.style.display="block";
+    passwordInput.value=""; passwordInput.focus();
+  });
+
+  var status=document.getElementById("pwStatus");
+  function setStatus(msg,ok){ status.textContent=msg; status.className="status "+(ok?"ok":"bad"); }
+  document.getElementById("changePwForm").addEventListener("submit", function(event){
+    event.preventDefault();
+    var current=document.getElementById("currentPw").value;
+    var next=document.getElementById("newPw").value;
+    var confirm=document.getElementById("confirmPw").value;
+    if(next.length<6){setStatus("New password must be at least 6 characters.",false);return;}
+    if(next!==confirm){setStatus("New password and confirm password do not match.",false);return;}
+    checkPassword(current).then(function(ok){
+      if(!ok){setStatus("Current password is wrong.",false);return;}
+      return hashPassword(next).then(function(h){
+        try{localStorage.setItem(HASH_KEY,h);}catch(e){setStatus("Could not save password in this browser.",false);return;}
+        document.getElementById("changePwForm").reset();
+        setStatus("Password updated. Next time sign in with your new password on this browser/device.",true);
+      });
+    });
   });
 })();
 </script>

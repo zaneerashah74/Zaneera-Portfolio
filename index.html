@@ -442,7 +442,7 @@ table{max-width:100%}
 </style>
 <meta property="og:title" content="Zaneera Shah — Portfolio">
 <meta property="og:description" content="Websites, chatbots and SEO projects by Zaneera Shah.">
-<meta property="og:image" content="https://zaneerashah74.github.io/Zaneera-Portfolio/assets/earnsmart.jpg">
+<meta property="og:image" content="https://zaneerashah74.github.io/Zaneera-Portfolio/assets/earnsmart.webp">
 <meta property="og:url" content="https://zaneerashah74.github.io/Zaneera-Portfolio/">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -553,11 +553,13 @@ table{max-width:100%}
 <div class="item"><div class="ic">🌍</div><div><b>Portfolio</b><a href="https://zaneera.netlify.app/" target="_blank" rel="noopener">zaneera.netlify.app</a></div></div>
 <div class="item"><div class="ic">🐙</div><div><b>GitHub</b><a href="https://github.com/zaneerashah74" target="_blank" rel="noopener">github.com/zaneerashah74</a></div></div>
 <div class="item"><div class="ic">✉️</div><div><b>Email</b><a href="mailto:zaneerashah74@gmail.com">zaneerashah74@gmail.com</a></div></div>
+<div class="item"><div class="ic">🏢</div><div><b>Aurevyn Digital</b><a href="https://zaneerashah74.github.io/Aurevyn-Digital/" target="_blank" rel="noopener">zaneerashah74.github.io/Aurevyn-Digital</a></div></div>
 <div class="item"><div class="ic">📍</div><div><b>Location</b><span>Pakistan — working with clients in USA, UAE, Europe, Canada, Asia &amp; worldwide</span></div></div>
 </div>
-<form id="contactForm" class="reveal" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
-<input type="hidden" name="form-name" value="contact">
-<p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+<form id="contactForm" class="reveal" name="contact" method="POST" action="https://formsubmit.co/zaneerashah74@gmail.com" novalidate>
+<input type="hidden" name="_subject" value="New portfolio message for Zaneera Shah">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="name">Your Name</label>
 <input id="name" name="name" type="text" placeholder="e.g. Sarah Johnson">
 <p class="err" id="errName">Please enter your name.</p>
@@ -570,7 +572,8 @@ table{max-width:100%}
 <textarea id="message" name="message" rows="4" placeholder="I run a salon in Texas and need a booking website..."></textarea>
 <p class="err" id="errMsg">Please write a short message (at least 10 characters).</p>
 <button class="btn btn-gold" type="submit" style="width:100%">Send Message ✉️</button>
-<div class="success" id="successBox"></div>
+<div class="success" id="successBox" role="status" aria-live="polite"></div>
+<p style="margin-top:14px;font-size:14.5px;line-height:1.6">Prefer direct contact? <a href="mailto:zaneerashah74@gmail.com?subject=Portfolio%20enquiry">Email Zaneera</a> or <a href="https://wa.me/923700132182?text=Assalam-o-Alaikum%20Zaneera%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp +92 370 0132182</a>.</p>
 </form>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -633,26 +636,28 @@ form.addEventListener('submit',function(e){
   show('errEmail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
   show('errMsg',msg.length>=10);
   var box=document.getElementById('successBox');
-  if(ok){
-    var entry={id:Date.now(),name:name,email:email,service:service,message:msg,date:new Date().toISOString()};
-    try{
-      var saved=JSON.parse(localStorage.getItem('zaneera_messages')||'[]');
-      if(!Array.isArray(saved))saved=[];
-      saved.push(entry);
-      localStorage.setItem('zaneera_messages',JSON.stringify(saved));
-    }catch(err){}
-    try{
-      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-        body:new URLSearchParams({'form-name':'contact',name:name,email:email,service:service,message:msg}).toString()}).catch(function(){});
-    }catch(err){}
-    box.style.display='block';
-    box.textContent='Thank you, '+name+'! Your message has been sent successfully. I usually reply within a day — for the fastest reply, message me on Fiverr (zaneera_shah) or email zaneerashah74@gmail.com.';
+  var btn=form.querySelector('button[type="submit"]');
+  if(!ok){box.style.display='none';return;}
+  btn.disabled=true; var oldBtn=btn.textContent; btn.textContent='Sending...';
+  box.style.display='block'; box.textContent='Sending your message to Zaneera...';
+  fetch('https://formsubmit.co/ajax/zaneerashah74@gmail.com',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:name,email:email,service:service,message:msg,_subject:'New portfolio message: '+service+' from '+name,_template:'table',_replyto:email})
+  }).then(function(r){return r.json().catch(function(){return{};}).then(function(data){return{ok:r.ok,data:data};});})
+  .then(function(res){
+    if(!res.ok) throw new Error('send failed');
+    box.textContent='Thank you, '+name+'! Your message has been sent to Zaneera. She usually replies within a day. For urgent work, WhatsApp +92 370 0132182.';
     var toast=document.getElementById('toast');
-    toast.textContent='✅ Message sent successfully!';
+    toast.textContent='✅ Message sent to Zaneera!';
     toast.classList.add('show');
     setTimeout(function(){toast.classList.remove('show');},3500);
     form.reset();
-  }else{box.style.display='none';}
+  }).catch(function(){
+    var subject=encodeURIComponent('Portfolio enquiry: '+service);
+    var body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nService: '+service+'\n\n'+msg);
+    box.innerHTML='Sorry, the form could not send right now. Please <a href="mailto:zaneerashah74@gmail.com?subject='+subject+'&body='+body+'">tap here to email Zaneera</a> or <a href="https://wa.me/923700132182?text='+body+'" target="_blank" rel="noopener">send it on WhatsApp</a>.';
+  }).finally(function(){btn.disabled=false;btn.textContent=oldBtn;});
 });
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
